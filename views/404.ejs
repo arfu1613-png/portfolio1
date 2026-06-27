@@ -1,0 +1,28 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<main class="error-page-wrapper">
+  <div class="stars-canvas-container">
+    <canvas id="error-particles-canvas"></canvas>
+  </div>
+  
+  <div class="error-container container">
+    <div class="glass-card error-card text-center">
+      <div class="error-icon-wrapper">
+        <i data-lucide="alert-triangle" class="error-glow-icon"></i>
+      </div>
+      <h1 class="error-code">404</h1>
+      <h2 class="error-title"><%= title %></h2>
+      <p class="error-text"><%= message %></p>
+      
+      <div class="error-actions">
+        <a href="/" class="btn btn-primary">
+          <i data-lucide="home"></i> Back to Control Panel
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>

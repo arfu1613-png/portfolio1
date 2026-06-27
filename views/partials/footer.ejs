@@ -1,0 +1,76 @@
+<footer class="footer">
+  <div class="footer-container container">
+    <div class="footer-grid">
+      <!-- Footer Logo and Info -->
+      <div class="footer-brand">
+        <a href="#hero" class="footer-logo">
+          <i data-lucide="cpu" class="logo-icon"></i>
+          <span>ARFATH<span class="dot">.</span>S</span>
+        </a>
+        <p class="footer-desc">
+          Building intelligent automation systems, designing robust CAD layouts, and programming responsive industrial control systems.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-links">
+        <h4 class="footer-title">Navigation</h4>
+        <ul>
+          <li><a href="#about"><i data-lucide="chevron-right"></i> About Me</a></li>
+          <li><a href="#education"><i data-lucide="chevron-right"></i> Education</a></li>
+          <li><a href="#skills"><i data-lucide="chevron-right"></i> Skills</a></li>
+          <li><a href="#projects"><i data-lucide="chevron-right"></i> Projects</a></li>
+          <li><a href="#internships"><i data-lucide="chevron-right"></i> Internships</a></li>
+          <li><a href="#contact"><i data-lucide="chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-contact-info">
+        <h4 class="footer-title">Get In Touch</h4>
+        <ul>
+          <li>
+            <i data-lucide="mail" class="contact-icon"></i>
+            <a href="mailto:aarfath455@gmail.com"><%= portfolio.personalInfo.email %></a>
+          </li>
+          <li>
+            <i data-lucide="phone" class="contact-icon"></i>
+            <a href="tel:+919585991057"><%= portfolio.personalInfo.phone %></a>
+          </li>
+          <li>
+            <i data-lucide="map-pin" class="contact-icon"></i>
+            <span><%= portfolio.personalInfo.location %></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="footer-divider">
+
+    <!-- Bottom Footer -->
+    <div class="footer-bottom">
+      <p class="copyright">&copy; 2026 <%= portfolio.personalInfo.name %>. All rights reserved.</p>
+      <p class="designer-text">Designed with <i data-lucide="heart" class="heart-icon"></i> using modern Node.js, Express & EJS.</p>
+      
+      <div class="footer-socials">
+        <a href="<%= portfolio.personalInfo.linkedin %>" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn Profile">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="mailto:<%= portfolio.personalInfo.email %>" class="social-btn" aria-label="Send Email">
+          <i class="fas fa-envelope"></i>
+        </a>
+        <a href="<%= portfolio.personalInfo.github %>" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub Profile">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="tel:<%= portfolio.personalInfo.phone %>" class="social-btn" aria-label="Call Phone">
+          <i class="fas fa-phone"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top Button -->
+<button id="back-to-top-btn" class="back-to-top-btn" aria-label="Back to top">
+  <i data-lucide="arrow-up"></i>
+</button>

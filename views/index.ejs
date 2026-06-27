@@ -1,0 +1,537 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<!-- Preloader Screen -->
+<div id="loader-screen" class="loader-screen">
+  <div class="loader-content">
+    <div class="loader-logo">
+      <i data-lucide="cpu" class="loader-bot-icon spin-slow"></i>
+      <span class="loader-text">ARFATH<span class="dot">.</span>S</span>
+    </div>
+    <div class="loader-progress-bar">
+      <div class="loader-progress-fill" id="loader-fill"></div>
+    </div>
+    <span class="loader-status">BOOT DIAGNOSTICS ACTIVE...</span>
+  </div>
+</div>
+
+<!-- Main Contents -->
+<main class="portfolio-main">
+
+  <!-- Full-Bleed Cinematic Hero Section -->
+  <section id="hero" class="hero-section">
+    <!-- WebGL/Canvas Particle Linkage Background -->
+    <div class="hero-canvas-container">
+      <canvas id="hero-particles-canvas"></canvas>
+    </div>
+    
+    <!-- Cyber Grid Overlay -->
+    <div class="cyber-grid"></div>
+    
+    <div class="hero-container container">
+      <div class="hero-grid">
+        <!-- Left: Details -->
+        <div class="hero-details">
+          <div class="badge-glow" data-reveal="left">
+            <span class="badge-pulse"></span>
+            <span>SYSTEM COMMS // ONLINE</span>
+          </div>
+          
+          <h1 class="hero-title" data-reveal="left" data-reveal-delay="200">
+            ARFATH S
+          </h1>
+          
+          <div class="hero-subtitle" data-reveal="left" data-reveal-delay="400">
+            <span class="static-txt">I AM A </span>
+            <span class="typing-txt text-rosso"></span>
+            <span class="typing-cursor">|</span>
+          </div>
+          
+          <p class="hero-desc" data-reveal="left" data-reveal-delay="600">
+            Robotics & Automation Engineering student focusing on PLC control logic, high-precision CAD modeling, and industrial machine integration.
+          </p>
+          
+          <div class="hero-ctas" data-reveal="left" data-reveal-delay="800">
+            <a href="/download-resume" class="btn btn-primary">
+              Download Resume
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              Contact Me
+            </a>
+          </div>
+        </div>
+        
+        <!-- Right: Animated profile image panel -->
+        <div class="hero-graphic-panel" data-reveal="right" data-reveal-delay="400">
+          <div class="profile-frame">
+            <div class="profile-scanner"></div>
+            <div class="profile-glass-card">
+              <img src="/images/avatar.jpg" alt="Arfath S Profile Image" class="profile-image" id="profile-img">
+              <!-- Telemetry indicators -->
+              <div class="corner-border tl"></div>
+              <div class="corner-border tr"></div>
+              <div class="corner-border bl"></div>
+              <div class="corner-border br"></div>
+            </div>
+            
+            <!-- Floating Technical Badges -->
+            <div class="floating-tech-card ft-1">
+              <i data-lucide="cpu" class="text-rosso"></i>
+              <span>PLC Systems</span>
+            </div>
+            <div class="floating-tech-card ft-2">
+              <i data-lucide="box" class="text-rosso"></i>
+              <span>CAD Design</span>
+            </div>
+            <div class="floating-tech-card ft-3">
+              <i data-lucide="settings" class="text-rosso spin-slow"></i>
+              <span>Controls</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Scroll Down indicator -->
+    <a href="#about" class="scroll-down-indicator" aria-label="Scroll to About Me section">
+      <span class="scroll-mouse">
+        <span class="scroll-wheel"></span>
+      </span>
+      <span class="scroll-arrow"></span>
+    </a>
+  </section>
+
+  <!-- About Me Section -->
+  <section id="about" class="about-section py-large">
+    <div class="about-container container">
+      <div class="section-header text-center" data-reveal="fade">
+        <span class="section-tag">01 / OVERVIEW</span>
+        <h2 class="section-title">About Me</h2>
+        <div class="header-line"></div>
+      </div>
+      
+      <div class="about-grid">
+        <!-- Left: Tech Radar Graphic -->
+        <div class="about-graphic" data-reveal="left">
+          <div class="tech-radar">
+            <div class="radar-circle rc-1"></div>
+            <div class="radar-circle rc-2"></div>
+            <div class="radar-circle rc-3"></div>
+            <div class="radar-sweep"></div>
+            <div class="radar-hub">
+              <i data-lucide="bot" class="text-rosso"></i>
+            </div>
+            <div class="tech-node n-1" data-tooltip="Modelling"><i data-lucide="box"></i></div>
+            <div class="tech-node n-2" data-tooltip="Circuits"><i data-lucide="zap"></i></div>
+            <div class="tech-node n-3" data-tooltip="Logic"><i data-lucide="binary"></i></div>
+            <div class="tech-node n-4" data-tooltip="Motors"><i data-lucide="refresh-cw"></i></div>
+          </div>
+        </div>
+        
+        <!-- Right: Text & Biography -->
+        <div class="about-text" data-reveal="right">
+          <h3 class="about-greeting">Developing Next-Generation Automation Solutions</h3>
+          <p class="about-summary"><%= portfolio.about.summary %></p>
+          
+          <div class="about-metrics">
+            <div class="metric-card">
+              <span class="metric-number" id="metric-cgpa">0.0</span>
+              <span class="metric-label">B.E CGPA</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-number" id="metric-projects">0</span>
+              <span class="metric-label">Core Projects</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-number" id="metric-internships">0</span>
+              <span class="metric-label">Internships</span>
+            </div>
+          </div>
+          
+          <div class="about-quick-details">
+            <div class="detail-item">
+              <i data-lucide="map-pin"></i>
+              <div>
+                <strong>Location:</strong>
+                <span><%= portfolio.personalInfo.location %></span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i data-lucide="mail"></i>
+              <div>
+                <strong>Email:</strong>
+                <a href="mailto:<%= portfolio.personalInfo.email %>"><%= portfolio.personalInfo.email %></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Timeline Section (White-Canvas Editorial Band) -->
+  <section id="education" class="education-section py-large timeline-section">
+    <div class="education-container container">
+      <div class="section-header text-center" data-reveal="fade">
+        <span class="section-tag">02 / ACADEMICS</span>
+        <h2 class="section-title">Education</h2>
+        <div class="header-line"></div>
+      </div>
+      
+      <div class="timeline">
+        <div class="timeline-line"></div>
+        
+        <% portfolio.education.forEach((edu, index) => { %>
+          <div class="timeline-item <%= index % 2 === 0 ? 'left-align' : 'right-align' %>" data-reveal="<%= index % 2 === 0 ? 'left' : 'right' %>">
+            <div class="timeline-dot">
+              <i data-lucide="<%= edu.icon %>"></i>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-duration"><%= edu.duration %></span>
+              <h3 class="timeline-degree"><%= edu.degree %></h3>
+              <h4 class="timeline-major"><%= edu.major %></h4>
+              <p class="timeline-institution"><%= edu.institution %></p>
+              <div class="timeline-details">
+                <span class="badge-outline"><%= edu.details %></span>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Livery Accent Band ( стоящий highlight ) -->
+  <section class="livery-band">
+    <div class="livery-band-content container">
+      <span class="livery-badge">Core Directive</span>
+      <h2 class="livery-text">Developing automation systems with absolute, industrial-level precision.</h2>
+    </div>
+  </section>
+
+  <!-- Skills Grid Section -->
+  <section id="skills" class="skills-section py-large">
+    <div class="skills-container container">
+      <div class="section-header text-center" data-reveal="fade">
+        <span class="section-tag">03 / CAPABILITIES</span>
+        <h2 class="section-title">Skills & Knowledge</h2>
+        <div class="header-line"></div>
+      </div>
+      
+      <div class="skills-grid">
+        <!-- Left: Technical Skills -->
+        <div class="skills-group" data-reveal="left">
+          <div class="skills-group-header">
+            <i data-lucide="cpu"></i>
+            <h3>Technical Expertise</h3>
+          </div>
+          
+          <div class="skills-list">
+            <% portfolio.skills.technical.forEach(skill => { %>
+              <div class="skill-card">
+                <div class="skill-info">
+                  <span class="skill-name"><%= skill.name %></span>
+                  <span class="skill-pct"><%= skill.level %>%</span>
+                </div>
+                <div class="skill-bar-wrapper">
+                  <div class="skill-bar-fill" style="width: 0%;" data-level="<%= skill.level %>"></div>
+                </div>
+                <span class="skill-tag"><%= skill.category %></span>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+        
+        <!-- Right: Soft Skills & Languages -->
+        <div class="skills-group" data-reveal="right">
+          <div class="skills-group-header">
+            <i data-lucide="users"></i>
+            <h3>Professional Soft Skills</h3>
+          </div>
+          
+          <div class="soft-skills-grid">
+            <% portfolio.skills.soft.forEach(skill => { %>
+              <div class="soft-skill-circle-card">
+                <div class="circular-progress" data-level="<%= skill.level %>">
+                  <svg class="progress-ring" width="64" height="64">
+                    <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.05)" stroke-width="4" fill="transparent" r="28" cx="32" cy="32" />
+                    <circle class="progress-ring-bar" stroke="#da291c" stroke-width="4" fill="transparent" r="28" cx="32" cy="32" stroke-dasharray="175.9" stroke-dashoffset="175.9" />
+                  </svg>
+                  <span class="circle-val"><%= skill.level %>%</span>
+                </div>
+                <span class="soft-skill-name"><%= skill.name %></span>
+              </div>
+            <% }) %>
+          </div>
+          
+          <div class="languages-wrapper mt-large">
+            <div class="skills-group-header">
+              <i data-lucide="languages"></i>
+              <h3>Languages</h3>
+            </div>
+            
+            <div class="languages-list mt-medium">
+              <% portfolio.languages.forEach(lang => { %>
+                <div class="lang-item">
+                  <div class="lang-info">
+                    <span class="lang-name"><%= lang.name %></span>
+                    <span class="lang-level"><%= lang.level %>%</span>
+                  </div>
+                  <div class="lang-bar-wrapper">
+                    <div class="lang-bar-fill" style="width: 0%;" data-level="<%= lang.level %>"></div>
+                  </div>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section (White-Canvas Editorial Band) -->
+  <section id="projects" class="projects-section py-large">
+    <div class="projects-container container">
+      <div class="section-header text-center" data-reveal="fade">
+        <span class="section-tag">04 / CREATIONS</span>
+        <h2 class="section-title">Projects</h2>
+        <div class="header-line"></div>
+      </div>
+      
+      <div class="projects-grid">
+        <% portfolio.projects.forEach(project => { %>
+          <div class="project-card" data-reveal="up">
+            <!-- Project Image Panel -->
+            <div class="project-img-wrapper">
+              <img src="<%= project.image %>" alt="<%= project.name %> Image" class="project-image">
+              <div class="project-img-overlay">
+                <div class="project-actions">
+                  <a href="<%= project.githubLink %>" class="btn btn-icon-round" aria-label="View Github Repository" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github"></i>
+                  </a>
+                  <a href="<%= project.liveLink %>" class="btn btn-icon-round" aria-label="Launch Live Demonstration">
+                    <i data-lucide="external-link"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Project Details -->
+            <div class="project-details">
+              <div class="project-header">
+                <span class="project-badge">AUTOMATION CELL</span>
+                <h3 class="project-title"><%= project.name %></h3>
+                <span class="project-subtitle"><%= project.subtitle %></span>
+              </div>
+              
+              <p class="project-desc"><%= project.description %></p>
+              
+              <div class="project-features">
+                <h4 class="features-title">System Features:</h4>
+                <ul>
+                  <% project.features.forEach(feat => { %>
+                    <li>
+                      <i data-lucide="check"></i>
+                      <span><%= feat %></span>
+                    </li>
+                  <% }) %>
+                </ul>
+              </div>
+              
+              <div class="project-tags">
+                <% project.technologies.forEach(tech => { %>
+                  <span class="tech-tag"><%= tech %></span>
+                <% }) %>
+              </div>
+              
+              <div class="project-card-footer">
+                <a href="<%= project.githubLink %>" target="_blank" rel="noopener noreferrer" class="btn btn-secondary-sm">
+                  Source Code
+                </a>
+                <a href="<%= project.liveLink %>" class="btn btn-primary-sm">
+                  Live Demo
+                </a>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internships (F1 Driver-Card Style) -->
+  <section id="internships" class="internships-section py-large">
+    <div class="internships-container container">
+      <div class="section-header text-center" data-reveal="fade">
+        <span class="section-tag">05 / EXPERIENCE</span>
+        <h2 class="section-title">Internships</h2>
+        <div class="header-line"></div>
+      </div>
+      
+      <div class="internship-timeline">
+        <% portfolio.internships.forEach((intern, index) => { %>
+          <div class="internship-card" data-reveal="<%= index % 2 === 0 ? 'left' : 'right' %>">
+            <div class="intern-glow"></div>
+            
+            <div class="intern-header">
+              <div class="intern-company-details">
+                <div class="company-badge-icon">
+                  <i data-lucide="briefcase"></i>
+                </div>
+                <div>
+                  <h3 class="intern-company"><%= intern.company %></h3>
+                  <h4 class="intern-role"><%= intern.role %></h4>
+                </div>
+              </div>
+              <div class="intern-date">
+                <i data-lucide="calendar"></i>
+                &nbsp;<span><%= intern.date %></span>
+              </div>
+            </div>
+            
+            <div class="intern-responsibilities mt-medium">
+              <h5 class="resp-title">Core Operations:</h5>
+              <ul class="resp-list">
+                <% intern.responsibilities.forEach(resp => { %>
+                  <% 
+                    let parts = resp.split(':');
+                    let heading = parts[0];
+                    let detail = parts.slice(1).join(':');
+                  %>
+                  <li>
+                    <i data-lucide="zap" class="flex-shrink-0"></i>
+                    <span>
+                      <strong><%= heading %>:</strong><%= detail %>
+                    </span>
+                  </li>
+                <% }) %>
+              </ul>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section id="contact" class="contact-section py-large">
+    <div class="contact-container container">
+      <div class="section-header text-center" data-reveal="fade">
+        <span class="section-tag">06 / INQUIRIES</span>
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="header-line"></div>
+      </div>
+      
+      <div class="contact-grid">
+        <!-- Left Side: Contact Information Cards -->
+        <div class="contact-details-panel" data-reveal="left">
+          <h3 class="contact-panel-title">Let's build something efficient together.</h3>
+          <p class="contact-panel-desc">
+            Open for industrial automation internships, collaborative design projects, PLC commissioning consultation, or general technical inquiries.
+          </p>
+          
+          <div class="contact-info-list">
+            <div class="contact-info-card">
+              <div class="info-card-icon">
+                <i data-lucide="phone"></i>
+              </div>
+              <div class="info-card-text">
+                <span class="info-label">Call / WhatsApp</span>
+                <a href="tel:+919585991057" class="info-value"><%= portfolio.personalInfo.phone %></a>
+              </div>
+            </div>
+            
+            <div class="contact-info-card">
+              <div class="info-card-icon">
+                <i data-lucide="mail"></i>
+              </div>
+              <div class="info-card-text">
+                <span class="info-label">Email</span>
+                <a href="mailto:aarfath455@gmail.com" class="info-value"><%= portfolio.personalInfo.email %></a>
+              </div>
+            </div>
+            
+            <div class="contact-info-card">
+              <div class="info-card-icon">
+                <i data-lucide="map-pin"></i>
+              </div>
+              <div class="info-card-text">
+                <span class="info-label">Location</span>
+                <span class="info-value"><%= portfolio.personalInfo.location %></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right Side: Interactive AJAX Form -->
+        <div class="contact-form-panel" data-reveal="right">
+          <div class="contact-form-card">
+            <!-- System Telemetry Heading -->
+            <div class="form-telemetry-header">
+              <span class="sys-dot"></span>
+              <span class="sys-text">COMMS LINK // DIRECT CHANNELS</span>
+            </div>
+            
+            <!-- Success/Error alert box -->
+            <div id="contact-alert" class="alert-box hide">
+              <span class="alert-icon"><i data-lucide="info"></i></span>
+              <span class="alert-msg"></span>
+            </div>
+            
+            <form id="portfolio-contact-form" action="/contact" method="POST">
+              <div class="form-row">
+                <!-- Name -->
+                <div class="input-group">
+                  <label for="name">Full Name</label>
+                  <div class="input-field-wrapper">
+                    <i data-lucide="user" class="input-icon"></i>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+                  </div>
+                </div>
+                <!-- Email -->
+                <div class="input-group">
+                  <label for="email">Email Address</label>
+                  <div class="input-field-wrapper">
+                    <i data-lucide="mail" class="input-icon"></i>
+                    <input type="email" id="email" name="email" required placeholder="john@example.com">
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Subject -->
+              <div class="input-group">
+                <label for="subject">Subject</label>
+                <div class="input-field-wrapper">
+                  <i data-lucide="bookmark" class="input-icon"></i>
+                  <input type="text" id="subject" name="subject" required placeholder="Project Collaboration">
+                </div>
+              </div>
+              
+              <!-- Message -->
+              <div class="input-group">
+                <label for="message">Message</label>
+                <div class="input-field-wrapper">
+                  <i data-lucide="message-square" class="input-icon textarea-icon"></i>
+                  <textarea id="message" name="message" rows="5" required placeholder="Enter message details..."></textarea>
+                </div>
+              </div>
+              
+              <!-- Submit Button -->
+              <button type="submit" id="submit-btn" class="btn btn-primary btn-block">
+                <span class="btn-text">
+                  Transmit Message
+                </span>
+                <span class="btn-loader-text hide">
+                  <i data-lucide="loader" class="spin"></i> Connecting to SMTP server...
+                </span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>
