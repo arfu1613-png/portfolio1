@@ -69,7 +69,7 @@ function initThemeEngine() {
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
   if (!themeToggleBtn) return;
 
-  const getTheme = () => localStorage.getItem('theme') || 'dark';
+  const getTheme = () => localStorage.getItem('theme') || 'light';
   
   const setTheme = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
