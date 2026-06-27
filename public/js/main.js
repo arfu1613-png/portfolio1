@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initIntersectionObserver();
   initContactForm();
   initBackToTop();
+  initCurrencyConverter();
 });
 
 /* --- 1. Systems Preloader --- */
@@ -242,9 +243,8 @@ function initParticlesBackground() {
     }
 
     draw() {
-      // Pick current theme color primary
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      ctx.fillStyle = isLight ? 'rgba(218, 41, 28, 0.45)' : 'rgba(218, 41, 28, 0.6)';
+      // Pick current theme color primary (Wise Green #9fe870 is rgb: 159, 232, 112)
+      ctx.fillStyle = 'rgba(159, 232, 112, 0.55)';
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
       ctx.fill();
@@ -286,7 +286,7 @@ function initParticlesBackground() {
 
     // Draw lines connecting close particles
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const strokeColor = isLight ? 'rgba(218, 41, 28,' : 'rgba(255, 255, 255,';
+    const strokeColor = isLight ? 'rgba(14, 15, 12,' : 'rgba(159, 232, 112,';
 
     for (let i = 0; i < particles.length; i++) {
       for (let j = i + 1; j < particles.length; j++) {
@@ -554,4 +554,69 @@ function initBackToTop() {
       behavior: 'smooth'
     });
   });
+}
+
+/* --- 10. Wise Interactive Currency Converter --- */
+function initCurrencyConverter() {
+  const sendInput = document.getElementById('send-amount');
+  const receiveInput = document.getElementById('receive-amount');
+  const sendSelect = document.getElementById('send-currency');
+  const receiveSelect = document.getElementById('receive-currency');
+  const exchangeRateVal = document.getElementById('exchange-rate-val');
+  const exchangeRateDisplay = document.getElementById('exchange-rate-display');
+  const feeAmount = document.getElementById('fee-amount');
+  const convertAmount = document.getElementById('convert-amount');
+  const feeCurrency = document.querySelector('.fee-currency');
+  const convertCurrency = document.querySelector('.convert-currency');
+
+  if (!sendInput || !receiveInput || !sendSelect || !receiveSelect) return;
+
+  const rates = {
+    USD: { USD: 1, EUR: 0.92, GBP: 0.79, INR: 83.45, AED: 3.67 },
+    EUR: { USD: 1.09, EUR: 1, GBP: 0.86, INR: 90.71, AED: 3.99 },
+    GBP: { USD: 1.27, EUR: 1.16, GBP: 1, INR: 105.63, AED: 4.65 },
+    INR: { USD: 0.012, EUR: 0.011, GBP: 0.0095, INR: 1, AED: 0.044 },
+    AED: { USD: 0.27, EUR: 0.25, GBP: 0.21, INR: 22.74, AED: 1 }
+  };
+
+  const feeRates = {
+    USD: 4.55,
+    EUR: 3.80,
+    GBP: 3.20,
+    INR: 250.0,
+    AED: 15.0
+  };
+
+  function updateConversion() {
+    const from = sendSelect.value;
+    const to = receiveSelect.value;
+    const amount = parseFloat(sendInput.value) || 0;
+
+    // Get fee for source currency
+    const fee = feeRates[from] || (amount * 0.005);
+    if (feeAmount) feeAmount.textContent = fee.toFixed(2);
+    if (feeCurrency) feeCurrency.textContent = from;
+
+    // Amount to convert
+    const convertedSource = Math.max(0, amount - fee);
+    if (convertAmount) convertAmount.textContent = convertedSource.toFixed(2);
+    if (convertCurrency) convertCurrency.textContent = from;
+
+    // Get exchange rate
+    const rate = rates[from][to] || 1;
+    if (exchangeRateVal) exchangeRateVal.textContent = rate.toFixed(2);
+    if (exchangeRateDisplay) exchangeRateDisplay.textContent = rate.toFixed(4);
+
+    // Calculate target amount
+    const targetAmount = convertedSource * rate;
+    receiveInput.value = targetAmount.toFixed(2);
+  }
+
+  // Bind event listeners
+  sendInput.addEventListener('input', updateConversion);
+  sendSelect.addEventListener('change', updateConversion);
+  receiveSelect.addEventListener('change', updateConversion);
+
+  // Initial calculation
+  updateConversion();
 }

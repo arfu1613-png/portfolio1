@@ -43,7 +43,7 @@
           
           <div class="hero-subtitle" data-reveal="left" data-reveal-delay="400">
             <span class="static-txt">I AM A </span>
-            <span class="typing-txt text-rosso"></span>
+            <span class="typing-txt text-primary"></span>
             <span class="typing-cursor">|</span>
           </div>
           
@@ -61,31 +61,78 @@
           </div>
         </div>
         
-        <!-- Right: Animated profile image panel -->
+        <!-- Right: Interactive Currency Converter Card -->
         <div class="hero-graphic-panel" data-reveal="right" data-reveal-delay="400">
-          <div class="profile-frame">
-            <div class="profile-scanner"></div>
-            <div class="profile-glass-card">
-              <img src="/images/avatar.jpg" alt="Arfath S Profile Image" class="profile-image" id="profile-img">
-              <!-- Telemetry indicators -->
-              <div class="corner-border tl"></div>
-              <div class="corner-border tr"></div>
-              <div class="corner-border bl"></div>
-              <div class="corner-border br"></div>
+          <div class="currency-converter-card">
+            <div class="converter-header">
+              <h3 class="converter-title">Wise Currency Converter</h3>
+              <span class="converter-rate-badge">1 USD = <span id="exchange-rate-val">83.45</span> INR</span>
             </div>
             
-            <!-- Floating Technical Badges -->
-            <div class="floating-tech-card ft-1">
-              <i data-lucide="cpu" class="text-rosso"></i>
-              <span>PLC Systems</span>
-            </div>
-            <div class="floating-tech-card ft-2">
-              <i data-lucide="box" class="text-rosso"></i>
-              <span>CAD Design</span>
-            </div>
-            <div class="floating-tech-card ft-3">
-              <i data-lucide="settings" class="text-rosso spin-slow"></i>
-              <span>Controls</span>
+            <div class="converter-form">
+              <!-- From Amount -->
+              <div class="converter-input-row">
+                <div class="input-label-container">
+                  <span class="input-label-text">You send</span>
+                </div>
+                <div class="input-field-group">
+                  <input type="number" id="send-amount" class="converter-amount-input" value="1000" min="1">
+                  <select id="send-currency" class="converter-currency-select">
+                    <option value="USD" selected>USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="INR">INR</option>
+                    <option value="AED">AED</option>
+                  </select>
+                </div>
+              </div>
+              
+              <!-- Calculation Details Flow -->
+              <div class="converter-details-flow">
+                <div class="flow-line"></div>
+                
+                <div class="flow-step">
+                  <span class="flow-icon">-</span>
+                  <span class="flow-label"><strong id="fee-amount">4.55</strong> <span class="fee-currency">USD</span></span>
+                  <span class="flow-value-text">Our low fee</span>
+                </div>
+                
+                <div class="flow-step">
+                  <span class="flow-icon">=</span>
+                  <span class="flow-label"><strong id="convert-amount">995.45</strong> <span class="convert-currency">USD</span></span>
+                  <span class="flow-value-text">Amount we'll convert</span>
+                </div>
+                
+                <div class="flow-step">
+                  <span class="flow-icon">×</span>
+                  <span class="flow-label"><strong id="exchange-rate-display">83.4500</strong></span>
+                  <span class="flow-value-text">Guaranteed rate (24h)</span>
+                </div>
+              </div>
+              
+              <!-- To Amount -->
+              <div class="converter-input-row">
+                <div class="input-label-container">
+                  <span class="input-label-text">Recipient gets</span>
+                </div>
+                <div class="input-field-group">
+                  <input type="number" id="receive-amount" class="converter-amount-input" value="83070.30" readonly>
+                  <select id="receive-currency" class="converter-currency-select">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="INR" selected>INR</option>
+                    <option value="AED">AED</option>
+                  </select>
+                </div>
+              </div>
+              
+              <!-- Call to Action -->
+              <div class="converter-cta-container">
+                <a href="#contact" class="btn btn-primary btn-block">
+                  Send Money
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -111,20 +158,15 @@
       </div>
       
       <div class="about-grid">
-        <!-- Left: Tech Radar Graphic -->
+        <!-- Left: Scandinavian Magazine-style Profile Card -->
         <div class="about-graphic" data-reveal="left">
-          <div class="tech-radar">
-            <div class="radar-circle rc-1"></div>
-            <div class="radar-circle rc-2"></div>
-            <div class="radar-circle rc-3"></div>
-            <div class="radar-sweep"></div>
-            <div class="radar-hub">
-              <i data-lucide="bot" class="text-rosso"></i>
+          <div class="about-profile-card">
+            <div class="about-image-wrapper">
+              <img src="/images/avatar.jpg" alt="Arfath S" class="about-image">
             </div>
-            <div class="tech-node n-1" data-tooltip="Modelling"><i data-lucide="box"></i></div>
-            <div class="tech-node n-2" data-tooltip="Circuits"><i data-lucide="zap"></i></div>
-            <div class="tech-node n-3" data-tooltip="Logic"><i data-lucide="binary"></i></div>
-            <div class="tech-node n-4" data-tooltip="Motors"><i data-lucide="refresh-cw"></i></div>
+            <div class="about-badge-container">
+              <span class="badge-positive">Robotics & Automation</span>
+            </div>
           </div>
         </div>
         
@@ -255,7 +297,7 @@
                 <div class="circular-progress" data-level="<%= skill.level %>">
                   <svg class="progress-ring" width="64" height="64">
                     <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.05)" stroke-width="4" fill="transparent" r="28" cx="32" cy="32" />
-                    <circle class="progress-ring-bar" stroke="#da291c" stroke-width="4" fill="transparent" r="28" cx="32" cy="32" stroke-dasharray="175.9" stroke-dashoffset="175.9" />
+                    <circle class="progress-ring-bar" stroke="var(--color-primary)" stroke-width="4" fill="transparent" r="28" cx="32" cy="32" stroke-dasharray="175.9" stroke-dashoffset="175.9" />
                   </svg>
                   <span class="circle-val"><%= skill.level %>%</span>
                 </div>
